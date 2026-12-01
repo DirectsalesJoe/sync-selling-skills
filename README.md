@@ -8,7 +8,19 @@ The second is **Video editor (light)**. You record yourself talking, with as man
 
 The third is **Find emails**. Sync Selling members get 500 Lead Magic credits on us. It finds a person's work email, checks an address works, finds who holds a role at a company and looks companies up, and the ABM skill uses it when it reaches the step where it needs an address. It needs your access code, which we send you.
 
+The fourth is **Copy Core**. It writes your emails, posts, pages and follow-ups so they sound like you and use your customers' own words. The first time, it asks a few questions and builds a brand profile, and it reads that profile every time after. When it hasn't got a fact, it asks you or leaves it out, and it tells you what it assumed. [How to start it is here](#write-in-your-own-voice).
+
 They're first versions. If something trips you up, reply to any Sync Selling email and tell us, and the fix will reach everyone.
+
+## Write in your own voice
+
+Once the plugin is installed, say this to Claude, with your own piece in the brackets:
+
+> Use Copy Core to write [an email to a customer telling them their job is booked in for Thursday].
+
+The first time, it asks who you are, who you sell to and what those people say, and it asks you to paste two or three things you've written and are happy with. That takes a few minutes and happens once. It saves what it learns as a brand profile in your folder, so the next piece starts from it.
+
+When you correct a piece, it writes the correction into your profile, so you only say it once. If it doesn't know something, such as who a cold email is going to, it asks before it writes.
 
 ## Edit a video
 
