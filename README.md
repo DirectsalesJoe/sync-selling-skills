@@ -12,6 +12,20 @@ The fourth is **Copy Core**. It writes your emails, posts, pages and follow-ups 
 
 They're first versions. If something trips you up, reply to any Sync Selling email and tell us, and the fix will reach everyone.
 
+## What's free, and what members get
+
+Everything in this repo is free, and it stays free. Sync Selling members get more on top.
+
+| | Free, in this repo | For Sync Selling members |
+|---|---|---|
+| Finding who to write to | The ABM campaign skill | The same skill, with 500 Lead Magic credits to find the email addresses |
+| Writing | Copy Core, in your own voice | Your follow-ups and business cases written from your own sales calls and your own sales process |
+| Your sales calls | | Every call marked by Joe's coach, with the one thing to fix |
+| A deal that's gone quiet | | The Deal Coach works it with you |
+| Joe | The skills from his sessions | Two group coaching calls each week |
+
+If you want the right-hand column, [book a call here](https://app.revitk.com/widget/bookings/syncselling-email?utm_source=github&utm_campaign=sync-selling-skills&utm_medium=readme&utm_content=table).
+
 ## Write in your own voice
 
 Once the plugin is installed, say this to Claude, with your own piece in the brackets:
