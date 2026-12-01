@@ -3,17 +3,22 @@ name: video-editor
 description: >
   Edit a talking-head recording without opening an editing app: find and cut the retakes,
   shorten the long pauses, burn in captions and level the sound, all on the user's own
-  computer. It can also help script the video before it's recorded. Triggers on "edit this
-  video", "cut the retakes", "chop this recording up", "tidy up this video", "add captions to
-  this video", "edit my FAQ video", or a video file handed over with a request to make it
-  cleaner or shorter. This is the light version: one person talking to one camera, straight
-  cuts and plain captions. Not for music, titles, zooms, extra footage, more than one camera
-  or turning a wide video into a tall one.
+  computer. It can also hide the jump at each cut with a small zoom, put a transition where the
+  subject changes, turn a wide video into a tall one for the social apps, add opening words and
+  headings, lay music under the voice, and check the finished video before it's called done. It
+  can help script the video before it's recorded. Triggers on "edit this video", "cut the
+  retakes", "chop this recording up", "tidy up this video", "add captions to this video", "make
+  this a short", "make it vertical", "add a transition", "put music under it", "edit my FAQ
+  video", or a video file handed over with a request to make it cleaner or shorter. One person
+  talking to one camera. Not for extra footage, animated graphics, more than one camera or
+  correcting colour.
 ---
 
-# Video editor (light)
+# Video editor
 
 Someone records themselves talking. They stop, start again and repeat lines as often as they like, and they never open an editing app. This skill gives them back one clean video: the retakes are gone, the long pauses are shorter, the captions are on if they want them, and the sound is brought up towards the level YouTube and the social apps expect.
+
+That's a plain run, and it's all most recordings need. When they ask for more, the same two scripts also hide the jump at each cut, put a transition where the subject changes, crop a wide video to a tall one, add opening words and headings, and lay music under the voice. Every one of those is off until it's asked for.
 
 Everything runs on their computer. The recording is never uploaded, and the original file is never changed.
 
@@ -28,6 +33,9 @@ Ask these together, once, and skip any they've already answered:
 1. Where is the recording? You need the file's path.
 2. Do they want captions? The default is yes. The word being said shows in yellow unless they give you a colour, so offer their brand colour.
 3. Is there anything that must stay in, or must come out?
+4. Where is it going? A wide video for YouTube or a web page stays wide. A short for Instagram, TikTok, LinkedIn or YouTube Shorts is tall, so it gets `--vertical`, an opening line on screen and bigger captions.
+
+Don't offer the extras as a menu. Do the plain edit, and add an extra only when they ask for it or when where it's going needs it. `references/editing-best-practice.md` says which ones a tall short and a long video usually get.
 
 If they haven't recorded yet, go to step 1. If they have, go to step 2.
 
@@ -96,6 +104,31 @@ Read `transcript.md` from top to bottom. Then:
 
 Before you cut, tell them in a short list anything you're taking out that isn't a plain retake, with your reason. Don't ask about each obvious retake.
 
+### Moves, if the video wants any
+
+A third list in `plan.json`, `moves`, holds anything that happens at a moment you choose: a transition, a zoom on one line, a heading. Leave it out and every join is a straight cut, which is right for most of them. Read `references/transitions.md` before you add one, because it says what each move is for and where it does harm.
+
+Each move has `at`, the second in the recording where its first word starts (the number in front of the sentence in `transcript.md`), and a `type`:
+
+```json
+"moves": [
+ {"at": 46.1, "type": "dissolve"},
+ {"at": 46.1, "type": "heading", "text": "2. How long it takes"},
+ {"at": 61.2, "type": "punch"},
+ {"at": 70.4, "type": "wide"}
+]
+```
+
+| Type | What it does |
+|---|---|
+| `dissolve`, `dip-black`, `dip-white`, `slide-left`, `slide-right`, `slide-up`, `wipe`, `whip`, `zoom` | A transition into the piece that starts at that word. Add `"seconds"` to change how long it runs |
+| `punch` | Zooms in a little from that word on, and stays in until a `wide`. Add `"zoom": 1.2` for more |
+| `wide` | Goes back to the full frame |
+| `push` | A slow push in across the piece that starts at that word |
+| `heading` | Words at the top of the frame for two and a half seconds. Needs `"text"`, and takes `"seconds"` |
+
+The rule that keeps an edit from looking home-made: a transition goes where the subject changes, and nowhere else. One or two in a short video is plenty. A join where a retake came out stays a straight cut.
+
 ## Step 4. Cut
 
 ```
@@ -115,18 +148,38 @@ It writes `final.mp4`, `check.jpg` and `edit-report.md` into the work folder. Le
 | Captions with no pop as they appear | `--no-pop` |
 | Tighter or looser pauses | `--tighten 0.4` (pauses longer than this many seconds are shortened; the default is 0.5) |
 | More breathing room at each join | `--lead 0.15 --tail 0.2` |
+| The jump at each cut hidden | `--punch` (the picture zooms in by a tenth, or back out, each time a new thought starts after a cut) |
+| A tall video from a wide recording | `--vertical`, and `--crop-x 0.4` if the speaker isn't in the middle (0 is the left edge, 1 is the right) |
+| Opening words on screen | `--title "How much does it cost?"`, and `--title-y 0.1` to move them (they stay up for 3 seconds) |
+| Music under the voice | `--music "<their music file>"` (it sits 22 LU under the voice, at one level; `--music-under 26` is quieter) |
+| A hissy or boomy voice tidied up | `--clean-voice` |
+| The whole video a little faster | `--speed 1.1` |
+
+**A tall video.** Run it once with `--vertical` and look at `check.jpg`. If the speaker's face isn't in the middle of the slice, set `--crop-x` towards the side they're on and run it again. A tall video comes out at 1080 by 1920. The report says if the slice had to be blown up enough to look soft, which happens with a wide recording that isn't 4K.
+
+**Music.** The file has to be theirs to use. Ask where it came from if they hand you a chart song, because the apps mute or take down videos with music the owner hasn't licensed. Never fetch music for them.
 
 ## Step 5. Check it before you say it's done
 
-1. Open `check.jpg` and look at it. It holds four frames taken at four points along the video. The captions should be on screen, easy to read and clear of the speaker's face. If they sit on the face, move them with `--caption-y` and run step 4 again.
-2. Read `edit-report.md`. It says how long the video was and is, what came out, how many pauses were shortened and where the sound landed. If the sound stops short of -14 LUFS, the report says why, and nothing needs fixing.
-3. Transcribe the finished video to check the joins:
-
 ```
-python3 scripts/transcribe.py "<the work folder>/final.mp4" "<the work folder>/check" --check
+python3 scripts/check.py "<the work folder>"
 ```
 
-Read `check/transcript.md` through. Every sentence should be whole, no word should be said twice across a join, nothing they meant to say should be missing, and every word should be one they'd want on screen in the captions. If something's wrong, fix `plan.json` or `words.json` in the work folder and run step 4 again. Step 2 doesn't need running again.
+It listens to the finished video again, measures it, and writes `check-report.md` and `joins.jpg`. It takes about as long as the first transcription did. Every line of the report starts with one of three words:
+
+- **PASS** was measured and is fine: the sound level and its highest peak, the picture and sound being the same length, no long silence left in, no black picture.
+- **LOOK** needs your eyes or ears. Do each one, and write down what you decided.
+- **FAIL** means fix the plan or the options and run step 4 again.
+
+Then do the looking:
+
+1. Open `joins.jpg`. It holds the frame before and the frame after every join, in order, and the middle of every transition. At a straight cut the speaker's head shouldn't jump sideways or change size, unless a punch was meant to change it. The frame after a transition should be clean.
+2. Open `check.jpg`, four frames from along the video. The captions and any opening words should be easy to read and clear of the speaker's face. If they sit on the face, move them with `--caption-y` or `--title-y` and run step 4 again.
+3. Read the "Words at the joins" line. Each entry is a place where the second listen heard something different from the plan, next to a join. Most are the speech model hearing one word two ways ("lead" and "led"). A word that's missing or said twice is a real fault: move the cut in `plan.json` and run step 4 again.
+4. Read `edit-report.md`. If the sound stops short of -14 LUFS, the report says why, and nothing needs fixing.
+5. Read `check/transcript.md` through once. Every sentence should be whole, nothing they meant to say should be missing, and every word should be one they'd want on screen.
+
+The video is done when nothing says FAIL and you've been through every LOOK. `references/editing-best-practice.md` has the full list of what done means.
 
 Then tell them where the video is, how long it was and how long it is now, what you took out, and anything you weren't sure about.
 
@@ -137,10 +190,21 @@ Every change is a change to `plan.json` or an option on `edit.py`, then step 4 a
 - **"Put that bit back."** Add its entry back to `keep`, or delete it from `cut`.
 - **"Take that bit out."** Delete its `keep` entry, or add its words to `cut`.
 - **A word in the captions is wrong**, such as a name. Find the word in `words.json`, correct its `"w"`, and run step 4 again.
+- **Notes with times on them**, such as "1:10 clips" or "trim the pause at 1:44". The times are on the finished video. Find the words at each time in `check/transcript.md`, find the same words in the recording's `transcript.md`, and change the plan there. Do every note in one go, and say back any note you read differently from how they wrote it.
+- **"That transition's too much."** Delete it from `moves`, or swap its type for `dissolve`.
+- **"It feels slow."** Lower `--tighten` to 0.35 first. If it's still slow, `--speed 1.1`.
+- **"The music's too loud."** Raise `--music-under` to 26.
 
-## What the light version doesn't do
+## What it doesn't do
 
-It doesn't add music, titles, zooms or extra footage. It doesn't follow more than one camera, turn a wide video into a tall one, clean up noisy sound or correct colour. If they ask for one of those, say plainly that this version doesn't do it. Don't improvise half of it.
+It doesn't add extra footage, pictures or animated graphics. It doesn't follow more than one camera, follow a speaker who moves about, correct colour or change the order of what was said. It doesn't find music. If they ask for one of those, say plainly that it doesn't do it. Don't improvise half of it.
+
+## The other files
+
+- `references/transitions.md`: every move, what it's for, and when to leave it out.
+- `references/editing-best-practice.md`: where to cut, pacing, captions, sound, and what done means.
+- `references/record-it-well.md`: camera, light and sound, for before they record.
+- `references/script-your-video.md`: the crib for a video that isn't recorded yet.
 
 ## If something goes wrong
 

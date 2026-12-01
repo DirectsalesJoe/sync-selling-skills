@@ -33,6 +33,17 @@ Each row is something that can go wrong, why it happens and what fixes it. Tell 
 | The colours look flat or washed out | The recording was filmed in HDR, which most phones now do unless it's switched off | For next time, on an iPhone: Settings, Camera, Record Video, HDR Video off. For this recording, convert it to standard colour first with ffmpeg's `zscale` and `tonemap` filters, if this copy of ffmpeg has them, then edit the converted file. Tell the user you've done that. |
 | The report says the sound stops short of -14 LUFS | One loud moment, such as a laugh or a clap, would have clipped | Nothing to fix. The volume is raised as far as it can go without distorting. |
 | The picture is smaller than the recording | Anything bigger than 1080 on its short side is shrunk, to keep the edit quick | Add `--max-side 2160` to keep a 4K picture. It takes about four times as long. |
+| A transition "became a straight cut" or "runs shorter than asked" | The piece before or after it is too short to lend it the frames | Nothing to fix. If the transition matters, put it at a join with longer pieces either side. |
+| A transition "was left out, because it's at the very start" | A transition needs a picture to come from | Start the video on a straight cut. Use `--title` if the opening needs something. |
+| A tall video looks soft | The slice of a wide recording had to be blown up to fill the frame | For next time, record in 4K or hold the phone upright. For this one, it's as sharp as the recording allows. |
+| The speaker is half out of a tall video | They weren't in the middle of the wide frame | Set `--crop-x` towards the side they're on: 0.3 for left of centre, 0.7 for right. |
+| A punch crops the top of their head or their chin | They're framed tightly already | Lower it with `--punch-zoom 1.06`, or move what it holds on to with `--punch-y`. |
+| The opening words or a heading sit on the face | They're framed high in the picture | Move them with `--title-y`. 0.05 is nearer the top. On a tall video stay at 0.17 or lower, or the feeds crop them. |
+| On a tall video their head fills the top of the frame, so there's nowhere above it for words | They sat close to the camera, and the tall slice is tighter still | Put the opening words on their chest with `--title-y 0.58` and the captions under them with `--caption-y 0.75`, and leave `--punch` off. For next time, sit further back. |
+| "Couldn't read any sound from that music file" | The file isn't audio, or it's protected | Use an MP3, WAV or M4A file they own. |
+| The music is too loud or too quiet | Taste, and how busy the track is | `--music-under 26` is quieter and 18 is louder. |
+| The voice sounds thin or watery with `--clean-voice` | The recording was clean already, and the hiss remover took some of the voice | Run it again without `--clean-voice`. |
+| The check says a word is "heard as" another near a join | The speech model heard one word two ways, or the join clipped it | Listen to that second of the video. If the word is whole, there's nothing to fix. If it's clipped, move the cut one word earlier or later in `plan.json`. |
 | "ffmpeg stopped with an error" | Usually an unusual file, such as a screen recording with no camera track | Read the lines under the message. If the file is damaged or in an odd format, convert it to an ordinary MP4 first and edit that. |
 
 ## Starting again
