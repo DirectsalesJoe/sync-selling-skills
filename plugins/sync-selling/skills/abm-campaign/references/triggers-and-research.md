@@ -42,6 +42,22 @@ Before anything is researched in depth, find a sample of twenty businesses at th
 
 If the count is tiny, the trigger is too narrow, or the segment is. If it's in the thousands, it's a market rather than a segment, and the emails will drift generic. An account-based campaign works best on tens to a few hundred businesses a month.
 
+## Start with what's free, and pay only for the gaps
+
+Most of a first sample costs nothing in data fees. Look here before paying any tool:
+
+- **The business's own pages.** The team, contact and about pages name people and roles, and often an address. Take only what's printed there. A guessed address isn't a published one.
+- **A list that's already narrow.** An exhibitor list, a trade body's members, an awards shortlist, a supplier's page of customers. Being on the list doesn't make them a fit, so the twenty still get marked right or wrong.
+- **Their careers page.** The ad for the role that owns the problem, with the sentence that shows it, quoted. Call it newly seen unless the page gives a date.
+- **What their website runs on.** The booking tool, the shop platform or the chat box can often be seen in the page itself. That matters when the user sells something that plugs into it or replaces it. Where it can't be seen, write "unknown".
+- **Public registers and open maps.** The national company register (Companies House in the UK), licence and planning records, and open map data for branches. A branch isn't a company, so count the two separately.
+
+Three rules while you do it:
+
+1. Keep the link, the date you read it and the line that shows it, for every finding.
+2. Leave a missing field blank. Never fill it with a likely answer.
+3. When the free sample is marked, work out what filling the gaps would cost for the whole list, with any minimum spend, and tell the user. Spend nothing until they say yes.
+
 ## Researching one account
 
 The research agent (`agents/1-research.md`) builds one pack per account. The rules it follows:
